@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-14T21:23:44Z",
+  "updatedAt": "2026-12-25T20:22:41Z",
   "plugins": [
     {
       "name": "oidc-sso",
@@ -85,7 +85,7 @@
     {
       "name": "fastdl-sync",
       "displayName": "Auto FastDL",
-      "description": "Automatic FastDL (sv_downloadurl) content sync for HL1/Source game servers \u2014 upload once, clients get everything",
+      "description": "Automatic FastDL (sv_downloadurl) content sync for HL1/Source game servers — upload once, clients get everything",
       "author": "Catalyst Team",
       "version": "1.0.5",
       "downloadUrl": "https://raw.githubusercontent.com/catalystctl/catalyst-plugins/dist/plugins/fastdl-sync-1.0.5.catpkg.zip",
@@ -130,6 +130,25 @@
         "official"
       ],
       "sha256": "eaeebd58fe6cc03b01f95bd6a6e4c6ce269d7c8b9853e9f2bc6d296650f35867"
+    },
+    {
+      "name": "rust-admin",
+      "displayName": "Rust Admin",
+      "description": "Администрирование Rust-серверов через WebRCON: живая консоль и чат, игроки (кик, бан, мут), сохранение и перезапуск, время и погода, множители, плагины и права Oxide/uMod, журнал действий и задачи по расписанию.",
+      "author": "Rust Admin",
+      "version": "1.0.0",
+      "downloadUrl": "https://raw.githubusercontent.com/catalystctl/catalyst-plugins/dist/plugins/rust-admin-1.0.0.catpkg.zip",
+      "homepage": "https://github.com/kafder100/rust-admin",
+      "tags": [
+        "rust",
+        "rcon",
+        "webrcon",
+        "oxide",
+        "umod",
+        "admin",
+        "server-management"
+      ],
+      "sha256": "9db2d52ac4bb38bfb05458038dce05bfa0dc4e0b2d4c03f0fc2a50c62efa72a3"
     },
     {
       "name": "licensed-example",

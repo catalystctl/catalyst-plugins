@@ -1,0 +1,69 @@
+{
+  "name": "rust-admin",
+  "version": "1.0.0",
+  "displayName": "Rust Admin — панель администрирования Rust-серверов",
+  "description": "Администрирование Rust-серверов через WebRCON: живая консоль и чат, игроки (кик, бан, мут), сохранение и перезапуск, время и погода, множители, плагины и права Oxide/uMod, журнал действий и задачи по расписанию.",
+  "author": "Rust Admin",
+  "catalystVersion": ">=1.0.0",
+  "permissions": [
+    "server.read",
+    "server.write",
+    "user.read"
+  ],
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "frontend": {
+    "entry": "frontend/index.ts",
+    "hasTabs": true,
+    "hasComponents": false
+  },
+  "config": {
+    "rconTimeoutMs": {
+      "type": "number",
+      "default": 10000,
+      "description": "Таймаут ответа WebRCON в миллисекундах (1000–60000)"
+    },
+    "consoleBufferLines": {
+      "type": "number",
+      "default": 400,
+      "description": "Сколько строк живой консоли хранить в памяти на один сервер (50–5000)"
+    },
+    "chatBufferMessages": {
+      "type": "number",
+      "default": 200,
+      "description": "Сколько сообщений чата хранить в памяти на один сервер (20–2000)"
+    }
+  },
+  "events": {
+    "rust-admin:changed": {
+      "payload": { "serverId": "string", "kinds": "string[]" },
+      "description": "Данные вкладки Rust Admin изменились (игроки, баны, журнал, настройки, Oxide) — вкладки перезапрашивают данные без ручного обновления"
+    },
+    "rust-admin:command-sent": {
+      "payload": { "serverId": "string", "command": "string" },
+      "description": "Администратор отправил проверенную консольную команду через вкладку Rust Admin"
+    },
+    "rust-admin:player-kicked": {
+      "payload": { "serverId": "string", "steamId": "string" },
+      "description": "Администратор кикнул игрока через вкладку Rust Admin"
+    },
+    "rust-admin:player-banned": {
+      "payload": { "serverId": "string", "steamId": "string", "days": "number|null" },
+      "description": "Администратор забанил игрока (days = null — бессрочно) через вкладку Rust Admin"
+    },
+    "rust-admin:player-unbanned": {
+      "payload": { "serverId": "string", "steamId": "string" },
+      "description": "Администратор разбанил игрока через вкладку Rust Admin"
+    },
+    "rust-admin:player-muted": {
+      "payload": { "serverId": "string", "steamId": "string", "muted": "boolean" },
+      "description": "Администратор выдал или снял мут чата игроку через вкладку Rust Admin"
+    },
+    "rust-admin:server-action": {
+      "payload": { "serverId": "string", "action": "string" },
+      "description": "Администратор выполнил действие с сервером: save, writecfg, restart, time, weather, cvar или действие Oxide"
+    }
+  },
+  "dependencies": {}
+}

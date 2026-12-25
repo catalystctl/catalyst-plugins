@@ -1,0 +1,22 @@
+{
+  "name": "rust-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catalyst plugin: Rust server administration panel over WebRCON",
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config vite.config.mts && node scripts/finalize-bundle.mjs",
+    "build:bundle": "vite build --config vite.config.mts && node scripts/finalize-bundle.mjs",
+    "package": "node scripts/build-package.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.18",
+    "@types/react-dom": "~19.2.4",
+    "@vitejs/plugin-react": "~6.0.5",
+    "lucide-react": "~1.31.0",
+    "react": "~19.2.8",
+    "react-dom": "~19.2.8",
+    "typescript": "~6.0.3",
+    "vite": "~8.2.1"
+  }
+}
